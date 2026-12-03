@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide Badge;
 
+import '../app_info.dart';
 import '../app_scope.dart';
 import '../core/store.dart';
 import '../core/text_utils.dart';
@@ -210,30 +211,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ]),
         );
-    Widget toggle(String label, bool value, ValueChanged<bool> onChanged, {String? hint, Key? key}) => InkWell(
-          key: key,
-          onTap: () {
-            onChanged(!value);
-            app.commit();
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(children: [
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(label, style: ts(16, w: FontWeight.w800, color: p.ink)),
-                  if (hint != null) Text(hint, style: ts(13.5, color: p.ink2)),
-                ]),
-              ),
-              Switch(
-                value: value,
-                activeTrackColor: p.good,
-                onChanged: (v) {
-                  onChanged(v);
-                  app.commit();
-                },
-              ),
-            ]),
+    Widget toggle(String label, bool value, ValueChanged<bool> onChanged, {String? hint, Key? key}) => MergeSemantics(
+          child: InkWell(
+            key: key,
+            onTap: () {
+              onChanged(!value);
+              app.commit();
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(label, style: ts(16, w: FontWeight.w800, color: p.ink)),
+                    if (hint != null) Text(hint, style: ts(13.5, color: p.ink2)),
+                  ]),
+                ),
+                Switch(
+                  value: value,
+                  activeTrackColor: p.good,
+                  onChanged: (v) {
+                    onChanged(v);
+                    app.commit();
+                  },
+                ),
+              ]),
+            ),
           ),
         );
     Widget choice<T>(String label, T value, Map<T, String> options, ValueChanged<T> onChanged) => Padding(
@@ -255,6 +258,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     final heatmapDays = [for (var i = 83; i >= 0; i--) addDays(app.today, -i)];
     final activeDaysCount = heatmapDays.where((d) => (prof.xpByDay[d] ?? 0) > 0).length;
+    final heatmapXp = heatmapDays.fold<int>(0, (sum, d) => sum + (prof.xpByDay[d] ?? 0));
 
     return Center(
       child: ConstrainedBox(
@@ -351,10 +355,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Text(t('freeze.title'), style: ts(15.5, w: FontWeight.w900, color: p.ink)),
-                            const SizedBox(width: 8),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(color: Palette.blue.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(99)),
@@ -388,45 +394,53 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             // 12 haftalık etkinlik ısı haritası
             title(t('profile.heatmap')),
-            Panel(
-              key: const ValueKey('heatmap-panel'),
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Kicker(t('profile.activeDays', {'n': activeDaysCount})),
-                  const SizedBox(height: 8),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      for (var w = 0; w < 12; w++)
-                        Column(
-                          children: [
-                            for (var d = 0; d < 7; d++)
-                              Builder(builder: (_) {
-                                final day = heatmapDays[w * 7 + d];
-                                final xp = prof.xpByDay[day] ?? 0;
-                                final color = xp == 0
-                                    ? p.surface2
-                                    : (xp >= set.dailyGoal ? p.good : p.good.withValues(alpha: 0.45));
-                                return Tooltip(
-                                  message: '$day · $xp XP',
-                                  child: Container(
-                                    width: 16,
-                                    height: 16,
-                                    margin: const EdgeInsets.symmetric(vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: color,
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                  ),
-                                );
-                              }),
-                          ],
-                        ),
-                    ],
-                  ),
-                ],
+            Semantics(
+              container: true,
+              label: t('profile.heatmapSummary', {'days': activeDaysCount, 'xp': heatmapXp}),
+              excludeSemantics: true,
+              child: Panel(
+                key: const ValueKey('heatmap-panel'),
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Kicker(t('profile.activeDays', {'n': activeDaysCount})),
+                    const SizedBox(height: 8),
+                    ExcludeSemantics(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          for (var w = 0; w < 12; w++)
+                            Column(
+                              children: [
+                                for (var d = 0; d < 7; d++)
+                                  Builder(builder: (_) {
+                                    final day = heatmapDays[w * 7 + d];
+                                    final xp = prof.xpByDay[day] ?? 0;
+                                    final color = xp == 0
+                                        ? p.surface2
+                                        : (xp >= set.dailyGoal ? p.good : p.good.withValues(alpha: 0.45));
+                                    return Tooltip(
+                                      message: '$day · $xp XP',
+                                      excludeFromSemantics: true,
+                                      child: Container(
+                                        width: 16,
+                                        height: 16,
+                                        margin: const EdgeInsets.symmetric(vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: color,
+                                          borderRadius: BorderRadius.circular(4),
+                                        ),
+                                      ),
+                                    );
+                                  }),
+                              ],
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
 
@@ -620,23 +634,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Padding(
                         key: ValueKey('backup-${b.name}'),
                         padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
-                        child: Row(
-                          children: [
-                            Icon(b.manual ? Icons.push_pin_rounded : Icons.autorenew_rounded, size: 22, color: b.manual ? p.goldInk : p.ink3),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(t(b.manual ? 'backup.manual' : 'backup.auto'), style: ts(15.5, w: FontWeight.w900, color: p.ink, height: 1.25)),
-                                  Text(formatStamp(b.time), style: ts(13.5, w: FontWeight.w700, color: p.ink2, height: 1.25)),
-                                ],
+                        child: Builder(builder: (context) {
+                          final info = Row(
+                            children: [
+                              Icon(b.manual ? Icons.push_pin_rounded : Icons.autorenew_rounded, size: 22, color: b.manual ? p.goldInk : p.ink3),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(t(b.manual ? 'backup.manual' : 'backup.auto'), style: ts(15.5, w: FontWeight.w900, color: p.ink, height: 1.25)),
+                                    Text(formatStamp(b.time), style: ts(13.5, w: FontWeight.w700, color: p.ink2, height: 1.25)),
+                                  ],
+                                ),
                               ),
-                            ),
+                            ],
+                          );
+                          final actions = [
                             IconTap(icon: Icons.ios_share_rounded, label: t('backup.share'), color: p.ink2, onTap: () => _shareBackup(app, b)),
                             TextButton(onPressed: () => _restoreBackup(app, b), child: Text(t('backup.restore'), style: ts(14, w: FontWeight.w900, color: p.primaryInk))),
-                          ],
-                        ),
+                          ];
+                          if (MediaQuery.textScalerOf(context).scale(1) >= 1.5) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                info,
+                                Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: actions),
+                              ],
+                            );
+                          }
+                          return Row(children: [Expanded(child: info), ...actions]);
+                        }),
                       ),
                     ],
                   ],
@@ -657,7 +685,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 label: Text(t('profile.reset'), style: ts(14.5, w: FontWeight.w800, color: p.badInk)),
               ),
             ),
-            Center(child: Text('Bilge 0.18.0-beta', style: ts(12.5, w: FontWeight.w800, color: p.ink3))),
+            Center(
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 6,
+                children: [
+                  Text('Bilge $appVersion', style: ts(12.5, w: FontWeight.w800, color: p.ink3)),
+                  Text('·', style: ts(12.5, w: FontWeight.w800, color: p.ink3)),
+                  TextButton(
+                    key: const ValueKey('profile-licenses-btn'),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      minimumSize: const Size(48, 48),
+                      tapTargetSize: MaterialTapTargetSize.padded,
+                    ),
+                    onPressed: () => showLicensePage(
+                      context: context,
+                      applicationName: 'Bilge',
+                      applicationVersion: appVersion,
+                      applicationIcon: isCompact(context)
+                          ? null
+                          : const Padding(
+                              padding: EdgeInsets.only(top: 8, bottom: 4),
+                              child: MascotView(MascotId.tarcin, size: 52, still: true),
+                            ),
+                      applicationLegalese: t('profile.legalese'),
+                    ),
+                    child: Text(t('profile.licenses'), style: ts(12.5, w: FontWeight.w800, color: p.primaryInk)),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

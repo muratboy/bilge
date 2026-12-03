@@ -106,16 +106,31 @@ class TapCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = colors(context.p, state);
+    final status = switch (state) {
+      CardState.good => t('card.good'),
+      CardState.bad => t('card.bad'),
+      CardState.matched => t('card.matched'),
+      _ => null,
+    };
+    final badgeIcon = switch (state) {
+      CardState.good => Icons.check_rounded,
+      CardState.bad => Icons.close_rounded,
+      _ => null,
+    };
+    final content = DefaultTextStyle.merge(
+      style: TextStyle(color: c.fg),
+      child: Opacity(opacity: state == CardState.matched ? 0.55 : 1, child: child),
+    );
     return Semantics(
       container: true,
       button: onTap != null,
       selected: state == CardState.selected,
+      value: status,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
-          padding: padding,
           decoration: BoxDecoration(
             color: c.bg,
             borderRadius: BorderRadius.circular(radius),
@@ -126,7 +141,22 @@ class TapCard extends StatelessWidget {
               bottom: BorderSide(color: c.border, width: depth),
             ),
           ),
-          child: DefaultTextStyle.merge(style: TextStyle(color: c.fg), child: Opacity(opacity: state == CardState.matched ? 0.55 : 1, child: child)),
+          child: badgeIcon == null
+              ? Padding(padding: padding, child: content)
+              : Stack(
+                  children: [
+                    Padding(padding: padding, child: content),
+                    Positioned(
+                      top: 4,
+                      right: 5,
+                      child: IgnorePointer(
+                        child: ExcludeSemantics(
+                          child: Icon(badgeIcon, size: 14, color: c.fg.withValues(alpha: 0.8)),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
         ),
       ),
     );

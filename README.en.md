@@ -19,7 +19,8 @@ You choose the topic, an AI generates the content based on a **template**, and B
 
 - Courses on any topic, tailored to your level.
 - Have any AI chat write a course from a template, or generate it right in the app with your own API key.
-- 12 exercise types such as multiple choice, true/false, fill-in-the-blank, matching, ordering, and flashcards; support for formulas, charts, and text-to-speech.
+- 10 question types such as multiple choice, true/false, fill-in-the-blank, matching, and ordering, plus info cards and flashcards; support for formulas, charts, and text-to-speech.
+- On Android, text-to-speech uses the phone's speech engine; on phones without Google's speech engine, a free engine such as SherpaTTS can be installed from F-Droid for a natural voice.
 - Levels, XP, streaks, badges, and the ability to test out of units you already know.
 - Spaced repetition: due questions and past mistakes resurface in daily reviews.
 - Lessons work offline; no accounts, ads, or tracking.

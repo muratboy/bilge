@@ -302,6 +302,7 @@ class _RigMascotViewState extends State<RigMascotView> with SingleTickerProvider
     if (widget.calm) {
       return GestureDetector(
         behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
         onTap: () {
           if (_sleep > 0) {
             MascotView.drowsy.value = false;

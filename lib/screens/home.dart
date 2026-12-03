@@ -42,19 +42,25 @@ class _HomeShellState extends State<HomeShell> {
           selected: on,
           child: InkResponse(
             onTap: () => setState(() => _tab = i),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
-                  decoration: BoxDecoration(color: on ? p.primarySoft : null, borderRadius: BorderRadius.circular(12)),
-                  child: Icon(icon, size: 26, color: on ? p.primaryInk : p.ink3),
-                ),
-                Text(
-                  label,
-                  style: ts(12, w: FontWeight.w800, color: on ? p.primaryInk : p.ink3),
-                ),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+                    decoration: BoxDecoration(color: on ? p.primarySoft : null, borderRadius: BorderRadius.circular(12)),
+                    child: Icon(icon, size: 26, color: on ? p.primaryInk : p.ink3),
+                  ),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: ts(12, w: FontWeight.w800, color: on ? p.primaryInk : p.ink3),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -84,9 +90,14 @@ class _HomeShellState extends State<HomeShell> {
           ),
           child: SafeArea(
             top: false,
-            child: SizedBox(
-              height: 66,
-              child: Row(children: [item(0, Icons.home_rounded, t('nav.learn')), item(1, Icons.school_rounded, t('nav.courses')), item(2, Icons.person_rounded, t('nav.profile'))]),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 66),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [item(0, Icons.home_rounded, t('nav.learn')), item(1, Icons.school_rounded, t('nav.courses')), item(2, Icons.person_rounded, t('nav.profile'))],
+                ),
+              ),
             ),
           ),
         ),
@@ -406,18 +417,24 @@ class _LearnScreenState extends State<LearnScreen> {
                 children: [
                   if (st == NodeStatus.current)
                     GestureDetector(
+                      behavior: HitTestBehavior.opaque,
                       onTap: () => _openNode(app, course, n, st, color),
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 6),
-                        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: p.surface,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: p.line, width: 2),
-                        ),
-                        child: Text(
-                          upper(t('learn.start')),
-                          style: ts(14, w: FontWeight.w900, color: color, spacing: 1),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                        child: Center(
+                          widthFactor: 1,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: p.surface,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: p.line, width: 2),
+                            ),
+                            child: Text(
+                              upper(t('learn.start')),
+                              style: ts(14, w: FontWeight.w900, color: color, spacing: 1),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -470,7 +487,7 @@ class _LearnScreenState extends State<LearnScreen> {
                       child: TapCard(
                         key: const ValueKey('course-chip'),
                         onTap: () => _switchCourse(app, course),
-                        padding: const EdgeInsets.fromLTRB(8, 6, 12, 6),
+                        padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
                         radius: 14,
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -955,24 +972,35 @@ class _UnitBanner extends StatelessWidget {
                 if (unit.description.isNotEmpty) Text(unit.description, style: ts(14.5, color: Colors.white.withValues(alpha: 0.92))),
                 if (onExam != null)
                   Semantics(
+                    container: true,
                     button: true,
                     child: GestureDetector(
                       key: ValueKey('exam-${unit.id}'),
+                      behavior: HitTestBehavior.opaque,
                       onTap: onExam,
-                      child: Container(
-                        margin: const EdgeInsets.only(top: 10),
-                        padding: const EdgeInsets.fromLTRB(9, 6, 12, 6),
-                        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(99)),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.fast_forward_rounded, color: Colors.white, size: 18),
-                            const SizedBox(width: 5),
-                            Text(
-                              upper(t('learn.testOut')),
-                              style: ts(12.5, w: FontWeight.w900, color: Colors.white, spacing: 0.6, height: 1.2),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          widthFactor: 1,
+                          child: Container(
+                            margin: const EdgeInsets.only(top: 4),
+                            padding: const EdgeInsets.fromLTRB(9, 6, 12, 6),
+                            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(99)),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.fast_forward_rounded, color: Colors.white, size: 18),
+                                const SizedBox(width: 5),
+                                Flexible(
+                                  child: Text(
+                                    upper(t('learn.testOut')),
+                                    style: ts(12.5, w: FontWeight.w900, color: Colors.white, spacing: 0.6, height: 1.2),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
@@ -981,23 +1009,33 @@ class _UnitBanner extends StatelessWidget {
             ),
           ),
           if (onNotes != null)
-            GestureDetector(
-              onTap: onNotes,
-              child: Container(
-                margin: const EdgeInsets.only(left: 10),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.4), width: 2),
-                ),
-                child: Column(
-                  children: [
-                    const Icon(Icons.description_rounded, color: Colors.white, size: 22),
-                    Text(
-                      upper(t('learn.summary')),
-                      style: ts(11.5, w: FontWeight.w900, color: Colors.white, spacing: 0.5),
+            Semantics(
+              container: true,
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onNotes,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                  child: Container(
+                    margin: const EdgeInsets.only(left: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.4), width: 2),
                     ),
-                  ],
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.description_rounded, color: Colors.white, size: 22),
+                        Text(
+                          upper(t('learn.summary')),
+                          style: ts(11.5, w: FontWeight.w900, color: Colors.white, spacing: 0.5),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

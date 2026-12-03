@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'app_info.dart';
 import 'app_scope.dart';
 import 'core/store.dart';
 import 'l10n/l10n.dart';
@@ -21,6 +22,7 @@ import 'ui/widgets.dart';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerAppLicenses();
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.linux) {
     unawaited(PiperVoiceDownloader.cleanPartFiles());
   }

@@ -12,6 +12,7 @@ import 'package:bilge/core/schema.dart';
 import 'package:bilge/core/store.dart';
 import 'package:bilge/l10n/l10n.dart';
 import 'package:bilge/lesson/exercises.dart';
+import 'package:bilge/lesson/lesson_screen.dart';
 import 'package:bilge/main.dart';
 import 'package:bilge/mascot/mascot_art.dart';
 import 'package:bilge/screens/profile.dart';
@@ -714,6 +715,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(find.text('${t('lesson.noVoice', {'lang': 'en'})} ${t('lesson.naturalVoiceHint')}'), findsOneWidget);
+        expect(find.text(t('lesson.androidVoiceHint')), findsNothing);
+        expect(find.byKey(const ValueKey('lesson-open-voice-settings')), findsNothing);
 
         // 2) Piper motoru yok -> Yalnızca ses yok mesajı, doğal ses ipucu yok
         Speech.resetLinuxForTest();
@@ -749,6 +752,173 @@ void main() {
 
         expect(find.text(t('lesson.noVoice', {'lang': 'en'})), findsOneWidget);
         expect(find.textContaining(t('lesson.naturalVoiceHint')), findsNothing);
+        expect(find.byKey(const ValueKey('lesson-open-voice-settings')), findsNothing);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+  });
+
+  group('Android ses ayarları ipucu ve düğmesi', () {
+    tearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      Speech.resetLinuxForTest();
+    });
+
+    test('Speech.openSettings yalnızca Android ortamında kanalı çağırır ve hatalarda false döner', () async {
+      const ttsChannel = MethodChannel('bilge/tts');
+      final calls = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, (call) async {
+        calls.add(call.method);
+        if (call.method == 'openSettings') return true;
+        return null;
+      });
+      addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, null));
+
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      try {
+        expect(await Speech.openSettings(), isFalse);
+        expect(calls, isEmpty);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      try {
+        expect(await Speech.openSettings(), isTrue);
+        expect(calls, ['openSettings']);
+
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, null);
+        expect(await Speech.openSettings(), isFalse);
+
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, (call) async {
+          throw PlatformException(code: 'ERR');
+        });
+        expect(await Speech.openSettings(), isFalse);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets("Android'de ses yokken ipucu ve düğme görünür; dokununca bilge/tts openSettings çağrılır", (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      try {
+        const ttsChannel = MethodChannel('bilge/tts');
+        final calls = <String>[];
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, (call) async {
+          calls.add(call.method);
+          if (call.method == 'speak') return false;
+          if (call.method == 'openSettings') return true;
+          return null;
+        });
+        addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, null));
+
+        final ex = Exercise({
+          'type': 'choice',
+          'question': 'Dinle ve seç',
+          'say': 'Hello world',
+          'answer': 'Merhaba',
+          'distractors': ['Hoşça kal', 'Teşekkürler'],
+        });
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: buildTheme(Palette.light),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ExerciseView(
+                  exercise: ex,
+                  host: characterOf(MascotId.puhu),
+                  color: Colors.blue,
+                  locale: 'tr',
+                  speechLang: 'en',
+                  random: math.Random(1),
+                  onReady: (_) {},
+                  onDone: (_) {},
+                  onSubmit: () {},
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        await tester.tap(find.byIcon(Icons.volume_up_rounded));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.text(t('lesson.noVoice', {'lang': 'en'})), findsOneWidget);
+        expect(find.text(t('lesson.androidVoiceHint')), findsOneWidget);
+        expect(find.textContaining(t('lesson.naturalVoiceHint')), findsNothing);
+
+        final btn = find.byKey(const ValueKey('lesson-open-voice-settings'));
+        expect(btn, findsOneWidget);
+        expect(find.text(t('lesson.openVoiceSettings')), findsOneWidget);
+        final size = tester.getSize(btn);
+        expect(size.width, greaterThanOrEqualTo(48));
+        expect(size.height, greaterThanOrEqualTo(48));
+
+        await tester.tap(btn);
+        await tester.pump();
+        expect(calls, contains('openSettings'));
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets("Android'de ders ekranı dar yükseklikte (892x412) ses yok uyarısıyla taşmaz", (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      tester.view
+        ..physicalSize = const Size(892, 412)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      try {
+        const ttsChannel = MethodChannel('bilge/tts');
+        final calls = <String>[];
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, (call) async {
+          calls.add(call.method);
+          if (call.method == 'speak') return false;
+          if (call.method == 'openSettings') return true;
+          return null;
+        });
+        addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, null));
+
+        final course = parseCourse(
+          '{"id":"tts-compact","title":"Dil","language":"tr","sayLang":"en","units":[{"id":"u1","title":"Bir","lessons":[{"id":"l1","title":"Dinleme","exercises":[{"type":"choice","question":"Dinle ve seç","say":"Good morning","answer":"Günaydın","distractors":["İyi geceler","Merhaba"]}]}]}]}',
+        ).course!;
+
+        final app = AppState(MemoryStorage());
+        await app.load();
+        app.companion = MascotId.puhu;
+        app.putCourse(course);
+        final node = app.nodes(course).first;
+
+        await tester.pumpWidget(
+          AppScope(
+            state: app,
+            child: MaterialApp(
+              theme: buildTheme(Palette.light),
+              home: LessonScreen(course: course, node: node),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        await tester.tap(find.byIcon(Icons.volume_up_rounded));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        final btn = find.byKey(const ValueKey('lesson-open-voice-settings'));
+        expect(btn, findsOneWidget);
+        await tester.ensureVisible(btn);
+        await tester.tap(btn);
+        await tester.pump();
+
+        expect(calls, contains('openSettings'));
+        expect(tester.takeException(), isNull);
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }

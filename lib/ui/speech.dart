@@ -262,6 +262,20 @@ class Speech {
     }
   }
 
+  /// Android'de telefonun ses (TTS) ayarlarını açar; başka platformda ya da hata olursa false döner.
+  static Future<bool> openSettings() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return false;
+    try {
+      return await _channel.invokeMethod<bool>('openSettings') ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<Process> _startProcess(String cmd, List<String> args) {
     if (linuxExecutor != null) {
       return linuxExecutor!.start(cmd, args, runInShell: false);

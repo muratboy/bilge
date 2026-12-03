@@ -3,7 +3,7 @@
 Özellikler:
 - Her konuda, kendi seviyene göre kurs.
 - Kursu istediğin yapay zekâ sohbetine kalıpla yazdırabilir ya da kendi API anahtarınla doğrudan uygulama içinden üretebilirsin. (API ile doğrudan üretim isteğe bağlıdır ve internet bağlantısı gerektirir.)
-- Çoktan seçmeli, doğru-yanlış, boşluk doldurma, eşleştirme, sıralama, ezber kartı gibi 12 alıştırma türü; formül, grafik ve sesli okuma desteği.
+- Çoktan seçmeli, doğru-yanlış, boşluk doldurma, eşleştirme, sıralama gibi 10 soru türü, bilgi ve ezber kartları; formül, grafik ve sesli okuma desteği.
 - Seviyeler, XP, seri, rozetler ve bildiğin üniteleri sınavla atlama.
 - Aralıklı tekrar: zamanı gelen sorular ve geçmiş yanlışların günlük tekrarda yeniden karşına çıkar.
 - Dersler internetsiz çalışır; hesap, reklam ve takip yok.

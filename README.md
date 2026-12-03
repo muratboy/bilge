@@ -19,7 +19,8 @@ Konuyu sen seçersin, içeriği bir yapay zekâ **kalıba** göre üretir, Bilge
 
 - Her konuda, kendi seviyene göre kurs.
 - Kursu istediğin yapay zekâ sohbetine kalıpla yazdırırsın ya da kendi API anahtarınla uygulamada doğrudan üretirsin.
-- Çoktan seçmeli, doğru-yanlış, boşluk doldurma, eşleştirme, sıralama, ezber kartı gibi 12 alıştırma türü; formül, grafik ve sesli okuma desteği.
+- Çoktan seçmeli, doğru-yanlış, boşluk doldurma, eşleştirme, sıralama gibi 10 soru türü, bilgi ve ezber kartları; formül, grafik ve sesli okuma desteği.
+- Android'de sesli okuma telefonun ses motorunu kullanır; Google'ın ses motoru olmayan telefonlarda doğal ses için F-Droid'den SherpaTTS gibi özgür bir ses motoru kurulabilir.
 - Seviyeler, XP, seri, rozetler ve bildiğin üniteleri sınavla atlama.
 - Aralıklı tekrar: zamanı gelen sorular ve yanlışların günlük tekrarda yeniden karşına çıkar.
 - Dersler internetsiz çalışır; hesap, reklam ve takip yok.

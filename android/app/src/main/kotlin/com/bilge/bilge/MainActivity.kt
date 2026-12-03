@@ -13,6 +13,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -95,6 +96,7 @@ class MainActivity : FlutterActivity() {
                     tts?.stop()
                     result.success(null)
                 }
+                "openSettings" -> result.success(openTtsSettings())
                 else -> result.notImplemented()
             }
         }
@@ -167,6 +169,22 @@ class MainActivity : FlutterActivity() {
             engine.setSpeechRate(rate)
             engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bilge") == TextToSpeech.SUCCESS
         } catch (e: Exception) {
+            false
+        }
+    }
+
+    /** Telefonun ses (TTS) ayarlarını açar; açılamazsa genel ayarlara düşer. */
+    private fun openTtsSettings(): Boolean {
+        try {
+            startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            return true
+        } catch (_: Exception) {
+            // Doğrudan TTS ayarları açılamazsa genel ayarlara düş
+        }
+        return try {
+            startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            true
+        } catch (_: Exception) {
             false
         }
     }

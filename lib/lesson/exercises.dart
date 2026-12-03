@@ -149,7 +149,7 @@ abstract class ExerciseViewState extends State<ExerciseView> {
               ),
           ],
         ),
-        if (_noVoice)
+        if (_noVoice) ...[
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
@@ -159,6 +159,33 @@ abstract class ExerciseViewState extends State<ExerciseView> {
               style: ts(13.5, color: p.badInk),
             ),
           ),
+          if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                t('lesson.androidVoiceHint'),
+                style: ts(13, color: p.ink3),
+              ),
+            ),
+            TextButton.icon(
+              key: const ValueKey('lesson-open-voice-settings'),
+              onPressed: () {
+                Speech.openSettings();
+              },
+              style: TextButton.styleFrom(
+                minimumSize: const Size(48, 48),
+                tapTargetSize: MaterialTapTargetSize.padded,
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                alignment: Alignment.centerLeft,
+              ),
+              icon: Icon(Icons.settings_rounded, size: 18, color: p.primaryInk),
+              label: Text(
+                t('lesson.openVoiceSettings'),
+                style: ts(13.5, w: FontWeight.w800, color: p.primaryInk),
+              ),
+            ),
+          ],
+        ],
       ],
     );
   }

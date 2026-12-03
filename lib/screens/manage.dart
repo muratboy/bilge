@@ -1221,6 +1221,7 @@ class _CardsScreenState extends State<CardsScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: TapCard(
+                padding: const EdgeInsets.fromLTRB(14, 2, 2, 12),
                 state: _flipped.contains(it.key) ? CardState.selected : CardState.idle,
                 onTap: () {
                   Sfx.play('flip');
@@ -1232,20 +1233,32 @@ class _CardsScreenState extends State<CardsScreen> {
                     Row(
                       children: [
                         Expanded(child: Kicker(t('cards.flip'), color: _flipped.contains(it.key) ? p.primaryInk : p.ink3)),
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => showEditExerciseSheet(context, course, it.key, it.exercise),
-                          child: Padding(
-                            padding: const EdgeInsets.all(4),
-                            child: Icon(Icons.edit_outlined, size: 18, color: p.ink3),
+                        Tooltip(
+                          message: t('lesson.edit'),
+                          child: Semantics(
+                            container: true,
+                            button: true,
+                            label: t('lesson.edit'),
+                            excludeSemantics: true,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => showEditExerciseSheet(context, course, it.key, it.exercise),
+                              child: SizedBox(
+                                width: 48,
+                                height: 48,
+                                child: Center(child: Icon(Icons.edit_outlined, size: 18, color: p.ink3)),
+                              ),
+                            ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
-                    MdBlock(
-                      _flipped.contains(it.key) ? it.exercise.text('back') : it.exercise.text('front'),
-                      style: ts(17, w: FontWeight.w800, color: p.ink, height: 1.35),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 12),
+                      child: MdBlock(
+                        _flipped.contains(it.key) ? it.exercise.text('back') : it.exercise.text('front'),
+                        style: ts(17, w: FontWeight.w800, color: p.ink, height: 1.35),
+                      ),
                     ),
                   ],
                 ),
@@ -1275,7 +1288,7 @@ class _CardsScreenState extends State<CardsScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Panel(
-                padding: const EdgeInsets.fromLTRB(14, 12, 10, 10),
+                padding: const EdgeInsets.fromLTRB(14, 2, 2, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1287,29 +1300,45 @@ class _CardsScreenState extends State<CardsScreen> {
                           decoration: BoxDecoration(color: p.badSoft, borderRadius: BorderRadius.circular(99)),
                           child: Text(t('cards.wrongCount', {'n': m.count}), style: ts(12, w: FontWeight.w900, color: p.badInk)),
                         ),
-                        const SizedBox(width: 6),
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => showEditExerciseSheet(context, course, m.item.key, m.item.exercise),
-                          child: Padding(
-                            padding: const EdgeInsets.all(4),
-                            child: Icon(Icons.edit_outlined, size: 18, color: p.ink3),
+                        Tooltip(
+                          message: t('lesson.edit'),
+                          child: Semantics(
+                            container: true,
+                            button: true,
+                            label: t('lesson.edit'),
+                            excludeSemantics: true,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => showEditExerciseSheet(context, course, m.item.key, m.item.exercise),
+                              child: SizedBox(
+                                width: 48,
+                                height: 48,
+                                child: Center(child: Icon(Icons.edit_outlined, size: 18, color: p.ink3)),
+                              ),
+                            ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
-                    MdInline(m.item.exercise.headline, style: ts(15.5, w: FontWeight.w800, color: p.ink)),
-                    if (m.item.exercise.answerText.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: MdInline('${t('lesson.correctAnswer')}: ${m.item.exercise.answerText}', style: ts(14, w: FontWeight.w700, color: p.goodInk)),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          MdInline(m.item.exercise.headline, style: ts(15.5, w: FontWeight.w800, color: p.ink)),
+                          if (m.item.exercise.answerText.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: MdInline('${t('lesson.correctAnswer')}: ${m.item.exercise.answerText}', style: ts(14, w: FontWeight.w700, color: p.goodInk)),
+                            ),
+                          if (m.item.exercise.explanation.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: MdBlock(m.item.exercise.explanation, style: ts(13.5, color: p.ink2, height: 1.35)),
+                            ),
+                        ],
                       ),
-                    if (m.item.exercise.explanation.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: MdBlock(m.item.exercise.explanation, style: ts(13.5, color: p.ink2, height: 1.35)),
-                      ),
+                    ),
                   ],
                 ),
               ),
@@ -2145,31 +2174,49 @@ class Segments<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.p;
-    return Row(
-      children: [
-        for (final (i, e) in options.entries.indexed) ...[
-          if (i > 0) const SizedBox(width: 6),
-          Expanded(
-            child: GestureDetector(
-              onTap: () {
-                Sfx.play('tap');
-                onChanged(e.key);
-              },
-              child: Container(
-                height: 46,
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                decoration: BoxDecoration(
-                  color: e.key == value ? p.primarySoft : p.surface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: e.key == value ? p.primary : p.line2, width: 2),
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, e) in options.entries.indexed) ...[
+            if (i > 0) const SizedBox(width: 6),
+            Expanded(
+              child: Semantics(
+                container: true,
+                button: true,
+                selected: e.key == value,
+                inMutuallyExclusiveGroup: true,
+                label: e.value,
+                excludeSemantics: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    Sfx.play('tap');
+                    onChanged(e.key);
+                  },
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: e.key == value ? p.primarySoft : p.surface,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: e.key == value ? p.primary : p.line2, width: 2),
+                    ),
+                    child: Text(
+                      e.value,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: ts(15, w: FontWeight.w800, color: e.key == value ? p.primaryInk : p.ink, height: 1.15),
+                    ),
+                  ),
                 ),
-                child: FittedBox(child: Text(e.value, style: ts(15, w: FontWeight.w800, color: e.key == value ? p.primaryInk : p.ink))),
               ),
             ),
-          ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

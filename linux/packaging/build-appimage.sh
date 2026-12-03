@@ -47,7 +47,7 @@ trap cleanup EXIT
 rm -rf "$STAGE"
 mkdir -p "$STAGE/src" "$STAGE/AppDir" "$OUT_DIR"
 
-cp -a "$ROOT/lib" "$ROOT/assets" "$ROOT/linux" "$ROOT/pubspec.yaml" "$ROOT/pubspec.lock" \
+cp -a "$ROOT/lib" "$ROOT/assets" "$ROOT/linux" "$ROOT/LICENSE" "$ROOT/pubspec.yaml" "$ROOT/pubspec.lock" \
   "$ROOT/analysis_options.yaml" "$ROOT/.metadata" "$STAGE/src/"
 rm -rf "$STAGE/src/linux/flutter/ephemeral"
 

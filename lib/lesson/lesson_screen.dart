@@ -844,7 +844,10 @@ class _LessonScreenState extends State<LessonScreen> with SingleTickerProviderSt
                 if (text != null) Padding(padding: const EdgeInsets.only(top: 2), child: MdBlock(text, style: ts(15.5, color: ink, height: 1.4))),
               if (solution.isNotEmpty)
                 Semantics(
+                  container: true,
                   button: true,
+                  label: t('lesson.showSolution'),
+                  excludeSemantics: true,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => showBilgeDialog(
@@ -853,57 +856,88 @@ class _LessonScreenState extends State<LessonScreen> with SingleTickerProviderSt
                       body: MdBlock(solution, style: ts(16.5, w: FontWeight.w600, color: p.ink, height: 1.5)),
                       actions: [DialogAction(t('common.close'), kind: ButtonKind.ghost)],
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 8, bottom: 2),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(Icons.format_list_numbered_rounded, size: 19, color: ink),
-                        const SizedBox(width: 6),
-                        Text(upper(t('lesson.showSolution')), style: ts(13.5, w: FontWeight.w900, color: ink, spacing: 0.6)),
-                        Icon(Icons.chevron_right_rounded, size: 20, color: ink),
-                      ]),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                      child: Center(
+                        widthFactor: 1,
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(Icons.format_list_numbered_rounded, size: 19, color: ink),
+                          const SizedBox(width: 6),
+                          Flexible(child: Text(upper(t('lesson.showSolution')), style: ts(13.5, w: FontWeight.w900, color: ink, spacing: 0.6))),
+                          Icon(Icons.chevron_right_rounded, size: 20, color: ink),
+                        ]),
+                      ),
                     ),
                   ),
                 ),
               // Yapay zekânın yazdığı soru yanlış olabilir: kullanıcı işaretler ya da yerinde düzenler
-              Padding(
-                padding: const EdgeInsets.only(top: 10, bottom: 4),
-                child: Wrap(
-                  spacing: 16,
-                  runSpacing: 6,
-                  children: [
-                    if (_flaggedNow)
-                      Row(mainAxisSize: MainAxisSize.min, children: [
-                        Icon(Icons.flag_rounded, size: 19, color: ink),
-                        const SizedBox(width: 6),
-                        Text(t('lesson.flagged'), style: ts(13.5, w: FontWeight.w800, color: ink)),
-                      ])
-                    else
-                      Semantics(
+              Wrap(
+                spacing: 16,
+                runSpacing: 0,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (_flaggedNow)
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      child: Center(
+                        widthFactor: 1,
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(Icons.flag_rounded, size: 19, color: ink),
+                          const SizedBox(width: 6),
+                          Flexible(child: Text(t('lesson.flagged'), style: ts(13.5, w: FontWeight.w800, color: ink))),
+                        ]),
+                      ),
+                    )
+                  else
+                    Tooltip(
+                      message: t('lesson.flag'),
+                      child: Semantics(
+                        container: true,
                         button: true,
+                        label: t('lesson.flag'),
+                        excludeSemantics: true,
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: _askFlag,
-                          child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            Icon(Icons.flag_outlined, size: 19, color: ink.withValues(alpha: 0.75)),
-                            const SizedBox(width: 6),
-                            Text(t('lesson.flag'), style: ts(13.5, w: FontWeight.w800, color: ink.withValues(alpha: 0.75))),
-                          ]),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                            child: Center(
+                              widthFactor: 1,
+                              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                Icon(Icons.flag_outlined, size: 19, color: ink.withValues(alpha: 0.75)),
+                                const SizedBox(width: 6),
+                                Flexible(child: Text(t('lesson.flag'), style: ts(13.5, w: FontWeight.w800, color: ink.withValues(alpha: 0.75)))),
+                              ]),
+                            ),
+                          ),
                         ),
                       ),
-                    Semantics(
+                    ),
+                  Tooltip(
+                    message: t('lesson.edit'),
+                    child: Semantics(
+                      container: true,
                       button: true,
+                      label: t('lesson.edit'),
+                      excludeSemantics: true,
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: _editCurrent,
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          Icon(Icons.edit_outlined, size: 18, color: ink.withValues(alpha: 0.75)),
-                          const SizedBox(width: 5),
-                          Text(t('lesson.edit'), style: ts(13.5, w: FontWeight.w800, color: ink.withValues(alpha: 0.75))),
-                        ]),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                          child: Center(
+                            widthFactor: 1,
+                            child: Row(mainAxisSize: MainAxisSize.min, children: [
+                              Icon(Icons.edit_outlined, size: 18, color: ink.withValues(alpha: 0.75)),
+                              const SizedBox(width: 5),
+                              Flexible(child: Text(t('lesson.edit'), style: ts(13.5, w: FontWeight.w800, color: ink.withValues(alpha: 0.75)))),
+                            ]),
+                          ),
+                        ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ],
           ),
