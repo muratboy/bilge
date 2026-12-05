@@ -212,7 +212,7 @@ class Kicker extends StatelessWidget {
   final String text;
   final Color? color;
   @override
-  Widget build(BuildContext context) => Text(upper(text), style: ts(13, w: FontWeight.w900, color: color ?? context.p.ink3, spacing: 1));
+  Widget build(BuildContext context) => Text(upper(text), style: ts(13, w: FontWeight.w900, color: context.p.readable(color ?? context.p.ink3), spacing: 1));
 }
 
 /* ---------- Biçimli metin ----------

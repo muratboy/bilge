@@ -1149,7 +1149,7 @@ class FlaggedScreen extends StatelessWidget {
                                   ),
                                   TextButton(
                                     onPressed: () => app.unflag(course.id, f.key),
-                                    child: Text(t('flagged.unflag'), style: ts(13.5, w: FontWeight.w900, color: p.primary)),
+                                    child: Text(t('flagged.unflag'), style: ts(13.5, w: FontWeight.w900, color: p.primaryInk)),
                                   ),
                                 ],
                               ),

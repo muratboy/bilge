@@ -281,7 +281,7 @@ class _InfoState extends ExerciseViewState {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(_intro, style: ts(14, w: FontWeight.w800, color: widget.color)),
+                  Text(_intro, style: ts(14, w: FontWeight.w800, color: p.readable(widget.color))),
                   if (ex.text('title').isNotEmpty) MdInline(ex.text('title'), style: ts(19, w: FontWeight.w900, color: p.ink, height: 1.25)),
                 ],
               ),
@@ -979,7 +979,7 @@ class _CategorizeState extends ExerciseViewState {
                 ),
                 child: Column(
                   children: [
-                    MdInline(_cats[ci].name, align: TextAlign.center, style: ts(15, w: FontWeight.w900, color: widget.color, height: 1.25)),
+                    MdInline(_cats[ci].name, align: TextAlign.center, style: ts(15, w: FontWeight.w900, color: p.readable(widget.color), height: 1.25)),
                     const SizedBox(height: 8),
                     Wrap(
                       alignment: WrapAlignment.center,

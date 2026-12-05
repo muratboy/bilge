@@ -179,10 +179,10 @@ class _LearnScreenState extends State<LearnScreen> {
                       node.label,
                       style: ts(20, w: FontWeight.w900, color: locked ? p.ink : Colors.white, height: 1.2),
                     ),
-                    Text(sub, style: ts(14.5, color: locked ? p.ink2 : Colors.white.withValues(alpha: 0.92))),
+                    Text(sub, style: ts(14.5, color: locked ? p.ink2 : Colors.white)),
                     Text(
                       t('learn.hostedBy', {'name': host.name}),
-                      style: ts(13.5, w: FontWeight.w800, color: locked ? p.ink3 : Colors.white.withValues(alpha: 0.8)),
+                      style: ts(13.5, w: FontWeight.w800, color: locked ? p.ink3 : Colors.white),
                     ),
                   ],
                 ),
@@ -432,7 +432,7 @@ class _LearnScreenState extends State<LearnScreen> {
                             ),
                             child: Text(
                               upper(t('learn.start')),
-                              style: ts(14, w: FontWeight.w900, color: color, spacing: 1),
+                              style: ts(14, w: FontWeight.w900, color: p.readable(color), spacing: 1),
                             ),
                           ),
                         ),
@@ -896,7 +896,7 @@ class _Pill extends StatelessWidget {
         const SizedBox(width: 2),
         Text(
           text,
-          style: ts(16, w: FontWeight.w900, color: color),
+          style: ts(16, w: FontWeight.w900, color: context.p.readable(color)),
         ),
       ],
     ),
@@ -963,13 +963,13 @@ class _UnitBanner extends StatelessWidget {
               children: [
                 Text(
                   upper('${t('learn.unit', {'n': index + 1})} · ${t('learn.hostedBy', {'name': host.name})}'),
-                  style: ts(12.5, w: FontWeight.w900, color: Colors.white.withValues(alpha: 0.85), spacing: 0.8),
+                  style: ts(12.5, w: FontWeight.w900, color: Colors.white, spacing: 0.8),
                 ),
                 Text(
                   '${unit.emoji.isEmpty ? '' : '${unit.emoji} '}${unit.title}',
                   style: ts(21, w: FontWeight.w900, color: Colors.white, height: 1.2),
                 ),
-                if (unit.description.isNotEmpty) Text(unit.description, style: ts(14.5, color: Colors.white.withValues(alpha: 0.92))),
+                if (unit.description.isNotEmpty) Text(unit.description, style: ts(14.5, color: Colors.white)),
                 if (onExam != null)
                   Semantics(
                     container: true,
@@ -986,7 +986,7 @@ class _UnitBanner extends StatelessWidget {
                           child: Container(
                             margin: const EdgeInsets.only(top: 4),
                             padding: const EdgeInsets.fromLTRB(9, 6, 12, 6),
-                            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(99)),
+                            decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(99)),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [

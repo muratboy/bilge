@@ -698,7 +698,7 @@ class _LessonScreenState extends State<LessonScreen> with SingleTickerProviderSt
                     child: Row(children: [
                       Icon(Icons.favorite_rounded, color: p.bad, size: 24),
                       const SizedBox(width: 3),
-                      Text('${_hearts < 0 ? 0 : _hearts}', style: ts(18, w: FontWeight.w900, color: p.bad, height: 1)),
+                      Text('${_hearts < 0 ? 0 : _hearts}', style: ts(18, w: FontWeight.w900, color: p.readable(p.bad), height: 1)),
                     ]),
                   ),
                 ],
@@ -904,9 +904,9 @@ class _LessonScreenState extends State<LessonScreen> with SingleTickerProviderSt
                             child: Center(
                               widthFactor: 1,
                               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                                Icon(Icons.flag_outlined, size: 19, color: ink.withValues(alpha: 0.75)),
+                                Icon(Icons.flag_outlined, size: 19, color: ink),
                                 const SizedBox(width: 6),
-                                Flexible(child: Text(t('lesson.flag'), style: ts(13.5, w: FontWeight.w800, color: ink.withValues(alpha: 0.75)))),
+                                Flexible(child: Text(t('lesson.flag'), style: ts(13.5, w: FontWeight.w800, color: ink))),
                               ]),
                             ),
                           ),
@@ -928,9 +928,9 @@ class _LessonScreenState extends State<LessonScreen> with SingleTickerProviderSt
                           child: Center(
                             widthFactor: 1,
                             child: Row(mainAxisSize: MainAxisSize.min, children: [
-                              Icon(Icons.edit_outlined, size: 18, color: ink.withValues(alpha: 0.75)),
+                              Icon(Icons.edit_outlined, size: 18, color: ink),
                               const SizedBox(width: 5),
-                              Flexible(child: Text(t('lesson.edit'), style: ts(13.5, w: FontWeight.w800, color: ink.withValues(alpha: 0.75)))),
+                              Flexible(child: Text(t('lesson.edit'), style: ts(13.5, w: FontWeight.w800, color: ink))),
                             ]),
                           ),
                         ),

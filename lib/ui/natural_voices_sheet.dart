@@ -264,7 +264,7 @@ class _NaturalVoicesSheetState extends State<NaturalVoicesSheet> {
               if (isInstalled && isSelected)
                 Text(
                   '★ ${t('naturalVoices.selected')}',
-                  style: ts(12, w: FontWeight.w900, color: Palette.blue),
+                  style: ts(12, w: FontWeight.w900, color: p.blueInk),
                 ),
             ],
           ),
@@ -279,7 +279,7 @@ class _NaturalVoicesSheetState extends State<NaturalVoicesSheet> {
                     snap.status == PiperDownloadStatus.verifying
                         ? t('naturalVoices.verifying')
                         : t('naturalVoices.downloading', {'p': (snap.progress * 100).round()}),
-                    style: ts(12.5, w: FontWeight.w800, color: Palette.blue),
+                    style: ts(12.5, w: FontWeight.w800, color: p.blueInk),
                   ),
                 ),
                 TextButton(

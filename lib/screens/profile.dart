@@ -280,7 +280,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const SizedBox(height: 6),
                     Builder(builder: (_) {
                       final curXp = math.max(prof.xp, prof.totalXp);
-                      return Text(t('profile.xpNext', {'xp': curXp, 'left': lv.to - curXp}), style: ts(14, w: FontWeight.w800, color: Colors.white.withValues(alpha: 0.92)));
+                      return Text(t('profile.xpNext', {'xp': curXp, 'left': lv.to - curXp}), style: ts(14, w: FontWeight.w800, color: Colors.white));
                     }),
                   ]),
                 ),
@@ -364,7 +364,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(color: Palette.blue.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(99)),
-                              child: Text(t('freeze.have', {'n': prof.freezes}), style: ts(12, w: FontWeight.w900, color: Palette.blue)),
+                              child: Text(t('freeze.have', {'n': prof.freezes}), style: ts(12, w: FontWeight.w900, color: p.blueInk)),
                             ),
                           ],
                         ),
@@ -385,7 +385,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       prof.freezes >= 2
                           ? t('freeze.maxed')
                           : (prof.xp < 50 ? t('freeze.needXp', {'xp': 50}) : t('freeze.buy', {'xp': 50})),
-                      style: ts(13, w: FontWeight.w900, color: prof.freezes < 2 && prof.xp >= 50 ? Palette.blue : p.ink3),
+                      style: ts(13, w: FontWeight.w900, color: prof.freezes < 2 && prof.xp >= 50 ? p.blueInk : p.ink3),
                     ),
                   ),
                 ],

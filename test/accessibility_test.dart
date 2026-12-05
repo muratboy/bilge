@@ -362,6 +362,116 @@ void main() {
     });
   });
 
+  group('Metin kontrastı (açık ve koyu tema)', () {
+    // Düğme renkleri kısa bir canlandırmayla değişir; ölçümden önce bitsin
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
+
+    void phone(WidgetTester tester) {
+      tester.view
+        ..physicalSize = const Size(412, 892)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+    }
+
+    for (final dark in [false, true]) {
+      final name = dark ? 'koyu' : 'açık';
+      final palette = dark ? Palette.night : Palette.light;
+
+      testWidgets('Öğren, Kurslar ve Profil metin kontrastı yönergesini geçer ($name tema)', (tester) async {
+        final handle = tester.ensureSemantics();
+        try {
+          phone(tester);
+          final state = await _makeState();
+          state.settings.theme = dark ? 'dark' : 'light';
+          await tester.pumpWidget(BilgeApp(state: state));
+          await settle(tester);
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+          await tester.tap(find.text(t('nav.courses')));
+          await settle(tester);
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+          await tester.tap(find.text(t('nav.profile')));
+          await settle(tester);
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+          for (final target in [find.text(t('profile.settings')), find.byKey(const ValueKey('profile-licenses-btn'))]) {
+            await tester.scrollUntilVisible(target, 300, scrollable: find.byType(Scrollable).first);
+            await settle(tester);
+            await expectLater(tester, meetsGuideline(textContrastGuideline));
+          }
+        } finally {
+          handle.dispose();
+        }
+      });
+
+      for (final correct in [true, false]) {
+        testWidgets('Ders ve ${correct ? 'doğru' : 'yanlış'} cevap geri bildirimi metin kontrastı yönergesini geçer ($name tema)', (tester) async {
+          final handle = tester.ensureSemantics();
+          try {
+            phone(tester);
+            final state = await _makeState(withData: false);
+            final course = _questionCourse();
+            state.putCourse(course);
+            await tester.pumpWidget(
+              AppScope(
+                state: state,
+                child: MaterialApp(theme: buildTheme(palette), home: LessonScreen(course: course, node: state.nodes(course).first)),
+              ),
+            );
+            await settle(tester);
+            await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+            await tester.tap(find.text(correct ? 'Jüpiter' : 'Mars', findRichText: true));
+            await settle(tester);
+            await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+            await tester.tap(find.text(upper(t('lesson.check'))));
+            await settle(tester);
+            expect(tester.takeException(), isNull);
+            await expectLater(tester, meetsGuideline(textContrastGuideline));
+          } finally {
+            handle.dispose();
+          }
+        });
+      }
+
+      testWidgets('Kartlar ekranı metin kontrastı yönergesini geçer ($name tema)', (tester) async {
+        final handle = tester.ensureSemantics();
+        try {
+          phone(tester);
+          final state = await _makeState();
+          await tester.pumpWidget(
+            AppScope(
+              state: state,
+              child: MaterialApp(theme: buildTheme(palette), home: CardsScreen(courseId: state.currentCourse!.id)),
+            ),
+          );
+          await settle(tester);
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+        } finally {
+          handle.dispose();
+        }
+      });
+    }
+
+    test('readable vurgu rengini en zor zemine karşı okunur kılar, okunur rengi değiştirmez', () {
+      for (final p in [Palette.light, Palette.night]) {
+        for (final c in [...Palette.unitColors, Palette.fire, Palette.gold, Palette.blue, p.good, p.bad, p.primary, p.ink3]) {
+          expect(Palette.contrast(p.readable(c), p.surface2), greaterThanOrEqualTo(4.5), reason: '$c (${p.dark ? 'koyu' : 'açık'})');
+        }
+        expect(p.readable(p.ink), p.ink);
+      }
+      // Beyaz yazı alan dolgular
+      for (final c in [...Palette.unitColors, Palette.light.primary, Palette.light.good, Palette.light.bad, Palette.night.primary, Palette.night.good, Palette.night.bad]) {
+        expect(Palette.contrast(Colors.white, c), greaterThanOrEqualTo(4.5), reason: '$c');
+      }
+    });
+  });
+
   group('Büyük yazı (textScaler 2.0) ve dar yükseklik (892x412) taşma testleri', () {
     for (final mode in [
       (name: 'textScaler 2.0', size: const Size(412, 892), scale: 2.0),
