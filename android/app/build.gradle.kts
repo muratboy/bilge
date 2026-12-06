@@ -68,7 +68,16 @@ android {
             } else {
                 signingConfig = null
             }
+            // Derlemenin git deposunda mı yoksa bir kopyada mı yapıldığı APK'ya yazılmasın:
+            // aynı kaynaktan her yerde aynı APK çıksın (F-Droid tekrarlanabilir derleme).
+            vcsInfo.include = false
         }
+    }
+
+    // İmza bloğuna Google'ın şifrelediği bağımlılık listesi eklenmesin; F-Droid bunu kabul etmez.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 }
 
