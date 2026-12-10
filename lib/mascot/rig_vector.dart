@@ -711,7 +711,7 @@ void _tosbi(_C c) {
   _feet(c, sp, () {
     c.canvas.translate(0, -hide * 86);
     c.inked(_tosbiLeg, c.flat(skin));
-    c.line('M394 902 l0 -13 M418 906 l0 -13 M442 904 l0 -13', _inkNow, 5);
+    c.line('M407 899 l0 -11 M443 899 l0 -11', _inkNow, 5);
   });
 
   // Baş: kabuğa çekilirken küçülür, aşağı iner ve karın plakasının arkasında kalır; gözleri plakanın üstünden bakar
