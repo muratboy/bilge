@@ -231,7 +231,7 @@ class _LessonScreenState extends State<LessonScreen> with SingleTickerProviderSt
   int _comboBefore = 0; // son cevaptan önceki kombo: soru hatalı işaretlenirse geri gelir
   int _heartCap = _maxHearts; // oturumun başındaki can sayısı: geri gelen canlar bunu aşmaz
   bool _freePlay = false; // canlar bitti, kullanıcı yıldızsız devam etmeyi seçti: artık can sayılmaz
-  final _recorded = <LessonItem>{}; // canlar bittiğinde yanlışları yazılmış öğeler (ders bitince ikinci kez yazılmaz)
+  final _recorded = <LessonItem>{}; // önceden işlenmiş öğeler (can bitince ya da günün tekrarında; ders bitince ikinci kez yazılmaz)
   DateTime _started = DateTime.now();
   _Queued? _cur;
   _Phase _phase = _Phase.answer;
@@ -434,6 +434,10 @@ class _LessonScreenState extends State<LessonScreen> with SingleTickerProviderSt
         if (_countHearts) _hearts--;
       }
     }
+    if (_daily && !_recorded.contains(cur.item)) {
+      _recorded.add(cur.item);
+      _app.recordReviewAnswer((cur.item.from ?? widget.course).id, cur.item.key, correct: r.correct, isCard: r.soft);
+    }
     if (r.soft) return _next();
     Sfx.play(r.correct ? 'correct' : 'wrong');
     if (!r.correct) {
@@ -538,16 +542,16 @@ class _LessonScreenState extends State<LessonScreen> with SingleTickerProviderSt
     final marks = <String, Marks>{};
     Marks of(LessonItem it) => marks.putIfAbsent((it.from ?? widget.course).id, Marks.new);
     for (final it in _right) {
-      of(it).right.add(it.key);
+      if (!_recorded.contains(it)) of(it).right.add(it.key);
     }
     for (final it in _wrong) {
       if (!_recorded.contains(it)) of(it).wrong.add(it.key);
     }
     for (final it in _cardRight) {
-      of(it).cardRight.add(it.key);
+      if (!_recorded.contains(it)) of(it).cardRight.add(it.key);
     }
     for (final it in _cardWrong) {
-      of(it).cardWrong.add(it.key);
+      if (!_recorded.contains(it)) of(it).cardWrong.add(it.key);
     }
     final own = marks.remove(widget.course.id) ?? Marks();
     own.right.addAll(_resumedRight);

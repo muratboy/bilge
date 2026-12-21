@@ -1773,6 +1773,19 @@ class AppState extends ChangeNotifier {
     commit();
   }
 
+  /// Günün tekrarında cevaplanan bir öğenin tekrar kaydını ve yanlış sayacını anında günceller.
+  void recordReviewAnswer(String courseId, String key, {required bool correct, bool isCard = false}) {
+    final prog = progressOf(courseId);
+    if (correct) {
+      if (!isCard) prog.mistakes.remove(key);
+      _remember(prog, [key], const []);
+    } else {
+      if (!isCard) prog.mistakes[key] = (prog.mistakes[key] ?? 0) + 1;
+      _remember(prog, const [], [key]);
+    }
+    commit();
+  }
+
   /* ----- Yedek -----
      Otomatik yedek günde en çok bir kez, bir şey değiştiyse alınır; son [autoBackupsKept] tanesi durur.
      Elle alınan son yedek ayrıca saklanır ve yalnızca yeni bir elle yedek alındığında silinir. */
