@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Bilge uygulama simgesi">
-  <h1>Bilge</h1>
+  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Yedi Bilge uygulama simgesi">
+  <h1>Yedi Bilge</h1>
   <p><b>Türkçe</b> · <a href="README.en.md">English</a></p>
 </div>
 
 İstediğin her konuyu seviye seviye, oynayarak öğrenmeni sağlayan Android ve Linux uygulaması.
-Konuyu sen seçersin, içeriği bir yapay zekâ **kalıba** göre üretir, Bilge de onu oyuna çevirir.
+Konuyu sen seçersin, içeriği bir yapay zekâ **kalıba** göre üretir, Yedi Bilge de onu oyuna çevirir.
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="Öğren yolu ve Tarçın">
@@ -35,22 +35,26 @@ Konuyu sen seçersin, içeriği bir yapay zekâ **kalıba** göre üretir, Bilge
 
 1. Konuyu ve seviyeni yaz.
 2. Kalıbı kopyalayıp istediğin yapay zekâ sohbetine yapıştır ya da API anahtarınla doğrudan üret.
-3. Çıktıyı Bilge'ye yapıştır.
+3. Çıktıyı Yedi Bilge'ye yapıştır.
 
 <br clear="right">
 
 ## Ekip
 
-Bilge'de yedi kişilik bir maskot ekibi var. İlk açılışta yol arkadaşını seçersin, üniteleri sırayla onlar sunar.
+Yedi Bilge'de yedi kişilik bir maskot ekibi var. İlk açılışta yol arkadaşını seçersin, üniteleri sırayla onlar sunar.
 
 | <img src="docs/images/puhu.png" height="90" alt="Puhu"><br>Puhu | <img src="docs/images/tarcin.png" height="90" alt="Tarçın"><br>Tarçın | <img src="docs/images/zifir.png" height="90" alt="Zifir"><br>Zifir | <img src="docs/images/tosbi.png" height="90" alt="Tosbi"><br>Tosbi | <img src="docs/images/pasa.png" height="90" alt="Paşa"><br>Paşa | <img src="docs/images/sekiz.png" height="90" alt="Sekiz"><br>Sekiz | <img src="docs/images/dalga.png" height="90" alt="Dalga"><br>Dalga |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+
+## Adı nereden geliyor?
+
+Uygulamanın yedi maskotu, ona adını veren yedi bilgedir. Ad, Osmanlıca bir tamlama gibi okununca *yed-i bilge*, yani "bilgenin eli" anlamına da gelir: bilgi, bilgenin elinden öğrenilir.
 
 ## Kurs paylaşma
 
 <img align="right" width="105" src="docs/images/tarcin.png" alt="Tarçın dürbünle bakıyor">
 
-Kurs tek bir `.bilge.json` dosyası olarak paylaşılır. Alan kişi dosyaya dokununca Bilge açılıp eklemeyi sorar. Dışarıdan gelen içerik hiçbir zaman kod olarak çalıştırılmaz.
+Kurs tek bir `.bilge.json` dosyası olarak paylaşılır. Alan kişi dosyaya dokununca Yedi Bilge açılıp eklemeyi sorar. Dışarıdan gelen içerik hiçbir zaman kod olarak çalıştırılmaz.
 
 <br clear="right">
 
@@ -77,10 +81,10 @@ Linux için tek dosya AppImage üretmek için (`cmake` ve `appimagetool` gerekir
 
 © 2026 Murat Boy
 
-Bilge özgür yazılımdır: GNU Genel Kamu Lisansı'nın 3. sürümü ya da istersen daha sonraki bir sürümü (GPL-3.0-or-later) koşullarıyla kullanabilir, değiştirebilir ve dağıtabilirsin. Hiçbir garanti verilmez; ayrıntılar [LICENSE](LICENSE) dosyasında.
+Yedi Bilge özgür yazılımdır: GNU Genel Kamu Lisansı'nın 3. sürümü ya da istersen daha sonraki bir sürümü (GPL-3.0-or-later) koşullarıyla kullanabilir, değiştirebilir ve dağıtabilirsin. Hiçbir garanti verilmez; ayrıntılar [LICENSE](LICENSE) dosyasında.
 
 Nunito yazı tipleri SIL Open Font License 1.1 ile dağıtılır: [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
 
 ## Geliştirme notu
 
-Bilge, yapay zekâ kodlama araçlarının yardımıyla geliştirildi. Kodun, testlerin, belgelerin ve paketleme betiklerinin büyük bölümü bu araçlarla yazıldı; tasarım kararları, inceleme ve cihaz testleri bana ait.
+Yedi Bilge, yapay zekâ kodlama araçlarının yardımıyla geliştirildi. Kodun, testlerin, belgelerin ve paketleme betiklerinin büyük bölümü bu araçlarla yazıldı; tasarım kararları, inceleme ve cihaz testleri bana ait.

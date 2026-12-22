@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'io.dart';
 
-/// Başka uygulamalardan gelen kurs dosyaları (dosyaya dokunma, "Bilge ile paylaş" ya da masaüstü komut satırı/tekil örnek).
+/// Başka uygulamalardan gelen kurs dosyaları (dosyaya dokunma, "Yedi Bilge ile paylaş" ya da masaüstü komut satırı/tekil örnek).
 /// Android karşılığı: MainActivity.kt, Linux karşılığı: linux/runner/my_application.cc
 class Incoming {
   static const _channel = MethodChannel('bilge/incoming');

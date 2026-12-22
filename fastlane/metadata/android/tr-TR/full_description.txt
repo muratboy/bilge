@@ -1,4 +1,4 @@
-İstediğin her konuyu seviye seviye, oynayarak öğrenmeni sağlayan Android uygulaması. Konuyu sen seçersin, içeriği bir yapay zekâ kalıba göre üretir, Bilge de onu oyuna çevirir.
+İstediğin her konuyu seviye seviye, oynayarak öğrenmeni sağlayan Android uygulaması. Konuyu sen seçersin, içeriği bir yapay zekâ kalıba göre üretir, Yedi Bilge de onu oyuna çevirir.
 
 Özellikler:
 - Her konuda, kendi seviyene göre kurs.
@@ -13,6 +13,6 @@
 Nasıl kurs oluşturulur?
 1. Konuyu ve seviyeni yaz.
 2. Kalıbı kopyalayıp ChatGPT, Claude, Gemini gibi istediğin yapay zekâ sohbetine yapıştır ya da API anahtarınla doğrudan üret.
-3. Çıktıyı Bilge'ye ekle.
+3. Çıktıyı Yedi Bilge'ye ekle.
 
-Bilge'de sana öğrenme yolunda eşlik eden yedi kişilik bir maskot ekibi yer alır. İlerlemen yalnızca cihazında saklanır.
+Yedi Bilge'de sana öğrenme yolunda eşlik eden yedi kişilik bir maskot ekibi yer alır. İlerlemen yalnızca cihazında saklanır.

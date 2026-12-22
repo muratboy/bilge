@@ -1878,7 +1878,7 @@ class AppState extends ChangeNotifier {
 
   Map _backupData(String text) {
     final data = jsonDecode(text);
-    if (data is! Map || data['courses'] is! Map || data['profile'] is! Map) throw const FormatException('Bu dosya bir Bilge yedeği değil.');
+    if (data is! Map || data['courses'] is! Map || data['profile'] is! Map) throw const FormatException('Bu dosya bir Yedi Bilge yedeği değil.');
     return data;
   }
 

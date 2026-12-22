@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Bilge app icon">
-  <h1>Bilge</h1>
+  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="128" alt="Yedi Bilge app icon">
+  <h1>Yedi Bilge</h1>
   <p><a href="README.md">Türkçe</a> · <b>English</b></p>
 </div>
 
 An Android and Linux app that lets you learn any topic level by level, through play.
-You choose the topic, an AI generates the content based on a **template**, and Bilge turns it into a game.
+You choose the topic, an AI generates the content based on a **template**, and Yedi Bilge turns it into a game.
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="Learning path and Tarçın">
@@ -35,22 +35,26 @@ You choose the topic, an AI generates the content based on a **template**, and B
 
 1. Enter your topic and level.
 2. Copy the template and paste it into any AI chat, or generate directly with your API key.
-3. Paste the output into Bilge.
+3. Paste the output into Yedi Bilge.
 
 <br clear="right">
 
 ## Team
 
-Bilge has a team of seven mascots. On first launch you pick your companion, and the mascots take turns hosting the units.
+Yedi Bilge has a team of seven mascots. On first launch you pick your companion, and the mascots take turns hosting the units.
 
 | <img src="docs/images/puhu.png" height="90" alt="Puhu"><br>Puhu | <img src="docs/images/tarcin.png" height="90" alt="Tarçın"><br>Tarçın | <img src="docs/images/zifir.png" height="90" alt="Zifir"><br>Zifir | <img src="docs/images/tosbi.png" height="90" alt="Tosbi"><br>Tosbi | <img src="docs/images/pasa.png" height="90" alt="Paşa"><br>Paşa | <img src="docs/images/sekiz.png" height="90" alt="Sekiz"><br>Sekiz | <img src="docs/images/dalga.png" height="90" alt="Dalga"><br>Dalga |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+
+## About the name
+
+*Yedi Bilge* means "Seven Sages" in Turkish — one for each of the seven mascots. The app keeps the name **Yedi Bilge** in every language.
 
 ## Sharing courses
 
 <img align="right" width="105" src="docs/images/tarcin.png" alt="Tarçın looking through binoculars">
 
-A course is shared as a single `.bilge.json` file. When the recipient taps the file, Bilge opens and asks whether to add it. Content from shared courses is never run as code.
+A course is shared as a single `.bilge.json` file. When the recipient taps the file, Yedi Bilge opens and asks whether to add it. Content from shared courses is never run as code.
 
 <br clear="right">
 
@@ -77,10 +81,10 @@ To package a standalone Linux AppImage (requires `cmake` and `appimagetool`):
 
 © 2026 Murat Boy
 
-Bilge is free software: you can use, modify and redistribute it under the terms of the GNU General Public License, version 3 or (at your option) any later version (GPL-3.0-or-later). It comes with no warranty; see [LICENSE](LICENSE).
+Yedi Bilge is free software: you can use, modify and redistribute it under the terms of the GNU General Public License, version 3 or (at your option) any later version (GPL-3.0-or-later). It comes with no warranty; see [LICENSE](LICENSE).
 
 The Nunito fonts are distributed under the SIL Open Font License 1.1: [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
 
 ## Development note
 
-Bilge was developed with the help of AI coding tools. Most of the code, tests, documentation, and packaging scripts were written with AI assistance; design decisions, review, and device testing are my own.
+Yedi Bilge was developed with the help of AI coding tools. Most of the code, tests, documentation, and packaging scripts were written with AI assistance; design decisions, review, and device testing are my own.

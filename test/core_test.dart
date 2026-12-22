@@ -1192,7 +1192,7 @@ void main() {
         L.code = code;
         for (final text in [buildPrompt(PromptOptions(topic: 'X')), buildContinuePrompt(course, PromptOptions(units: 2))]) {
           expect(text.toLowerCase(), isNot(contains('duolingo')), reason: code);
-          expect(text, contains('"Bilge"'), reason: 'uygulamanın kendi adı ve ne olduğu anlatılır');
+          expect(text, contains('"Yedi Bilge"'), reason: 'uygulamanın kendi adı ve ne olduğu anlatılır');
         }
       }
     });

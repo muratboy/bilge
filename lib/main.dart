@@ -66,7 +66,7 @@ class BilgeApp extends StatelessWidget {
           return AppScope(
             state: state,
             child: MaterialApp(
-              title: 'Bilge',
+              title: t('app.name'),
               debugShowCheckedModeBanner: false,
               theme: buildTheme(Palette.light),
               darkTheme: buildTheme(Palette.night),

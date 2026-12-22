@@ -1,4 +1,4 @@
-/// Bilge ekibi: her maskotun adı, kişiliği ve kendi ağzından konuşmaları (Türkçe ve İngilizce).
+/// Yedi Bilge ekibi: her maskotun adı, kişiliği ve kendi ağzından konuşmaları (Türkçe ve İngilizce).
 library;
 
 import 'dart:math';

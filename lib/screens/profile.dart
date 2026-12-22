@@ -691,7 +691,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 6,
                 children: [
-                  Text('Bilge $appVersion', style: ts(12.5, w: FontWeight.w800, color: p.ink3)),
+                  Text('${t('app.name')} $appVersion', style: ts(12.5, w: FontWeight.w800, color: p.ink3)),
                   Text('·', style: ts(12.5, w: FontWeight.w800, color: p.ink3)),
                   TextButton(
                     key: const ValueKey('profile-licenses-btn'),
@@ -702,7 +702,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     onPressed: () => showLicensePage(
                       context: context,
-                      applicationName: 'Bilge',
+                      applicationName: t('app.name'),
                       applicationVersion: appVersion,
                       applicationIcon: isCompact(context)
                           ? null

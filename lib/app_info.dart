@@ -23,7 +23,7 @@ Stream<LicenseEntry> collectAppLicenses({bool? isLinux, Directory? linuxDocDir})
   yield LicenseEntryWithLineBreaks(const ['Nunito'], ofl);
 
   final gpl = await rootBundle.loadString('LICENSE');
-  yield LicenseEntryWithLineBreaks(const ['Bilge'], gpl);
+  yield LicenseEntryWithLineBreaks(const ['Yedi Bilge'], gpl);
 
   final linux = isLinux ?? (!kIsWeb && Platform.isLinux && defaultTargetPlatform == TargetPlatform.linux);
   if (!linux) return;

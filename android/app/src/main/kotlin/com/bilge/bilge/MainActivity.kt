@@ -28,7 +28,7 @@ import java.util.concurrent.Executors
 /**
  * Üç iş yapar:
  * 1. Başka uygulamalardan gelen kurs dosyalarını (.bilge.json) Dart tarafına iletir:
- *    dosyaya dokunulduğunda (VIEW) ya da Bilge ile paylaşıldığında (SEND) içeriği okur.
+ *    dosyaya dokunulduğunda (VIEW) ya da Yedi Bilge ile paylaşıldığında (SEND) içeriği okur.
  *    Dart karşılığı: lib/ui/incoming.dart
  * 2. Dil kurslarındaki dinleme adımları için metni cihazın kendi sesiyle okur.
  *    Dart karşılığı: lib/ui/speech.dart
@@ -104,7 +104,7 @@ class MainActivity : FlutterActivity() {
             if (call.method == "schedule") {
                 val enabled = call.argument<Boolean>("enabled") ?: false
                 val hour = call.argument<Int>("hour") ?: 20
-                val title = call.argument<String>("title") ?: "Bilge"
+                val title = call.argument<String>("title") ?: "Yedi Bilge"
                 val body = call.argument<String>("body") ?: ""
                 val lastActive = call.argument<String>("lastActive")
 
@@ -322,7 +322,7 @@ class ReminderReceiver : BroadcastReceiver() {
         val prefs = context.getSharedPreferences(MainActivity.PREFS_NAME, Context.MODE_PRIVATE)
         val enabled = prefs.getBoolean(MainActivity.KEY_ENABLED, false)
         val hour = prefs.getInt(MainActivity.KEY_HOUR, 20)
-        val title = prefs.getString(MainActivity.KEY_TITLE, "Bilge") ?: "Bilge"
+        val title = prefs.getString(MainActivity.KEY_TITLE, "Yedi Bilge") ?: "Yedi Bilge"
         val body = prefs.getString(MainActivity.KEY_BODY, "") ?: ""
 
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
@@ -343,7 +343,7 @@ class ReminderReceiver : BroadcastReceiver() {
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         val channelId = "bilge_daily"
         if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(NotificationChannel(channelId, "Bilge", NotificationManager.IMPORTANCE_DEFAULT))
+            nm.createNotificationChannel(NotificationChannel(channelId, "Yedi Bilge", NotificationManager.IMPORTANCE_DEFAULT))
         }
         val open = Intent(context, MainActivity::class.java).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP }
         val pi = PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)

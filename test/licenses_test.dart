@@ -26,13 +26,13 @@ void main() {
     expect(appVersion, match!.group(1));
   });
 
-  test('LicenseRegistry içinde Nunito ve Bilge kayıtları bulunur', () async {
+  test('LicenseRegistry içinde Nunito ve Yedi Bilge kayıtları bulunur', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerAppLicenses();
 
     final entries = await LicenseRegistry.licenses.toList();
     final nunito = entries.where((e) => e.packages.contains('Nunito')).toList();
-    final bilge = entries.where((e) => e.packages.contains('Bilge')).toList();
+    final bilge = entries.where((e) => e.packages.contains('Yedi Bilge')).toList();
 
     expect(nunito, isNotEmpty);
     expect(nunito.first.paragraphs.map((p) => p.text).join('\n'), contains('SIL OPEN FONT LICENSE'));
@@ -46,11 +46,11 @@ void main() {
 
     final linuxEntries = await collectAppLicenses(isLinux: true, linuxDocDir: docDir).toList();
     final linuxPackages = linuxEntries.expand((e) => e.packages).toSet();
-    expect(linuxPackages, containsAll(['Nunito', 'Bilge', 'Piper', 'piper-phonemize', 'onnxruntime', 'espeak-ng']));
+    expect(linuxPackages, containsAll(['Nunito', 'Yedi Bilge', 'Piper', 'piper-phonemize', 'onnxruntime', 'espeak-ng']));
 
     final androidEntries = await collectAppLicenses(isLinux: false, linuxDocDir: docDir).toList();
     final androidPackages = androidEntries.expand((e) => e.packages).toSet();
-    expect(androidPackages, containsAll(['Nunito', 'Bilge']));
+    expect(androidPackages, containsAll(['Nunito', 'Yedi Bilge']));
     expect(androidPackages, isNot(contains('Piper')));
     expect(androidPackages, isNot(contains('piper-phonemize')));
     expect(androidPackages, isNot(contains('onnxruntime')));
@@ -60,7 +60,7 @@ void main() {
       isLinux: true,
       linuxDocDir: Directory('linux/packaging/nonexistent_doc_dir'),
     ).toList();
-    expect(missingDirEntries.expand((e) => e.packages).toSet(), {'Nunito', 'Bilge'});
+    expect(missingDirEntries.expand((e) => e.packages).toSet(), {'Nunito', 'Yedi Bilge'});
   });
 
   testWidgets('Profil ekranındaki Lisanslar bağlantısı LicensePage açar', (tester) async {
@@ -81,7 +81,7 @@ void main() {
     await tester.scrollUntilVisible(btn, 300, scrollable: find.byType(Scrollable).first);
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('Bilge $appVersion'), findsOneWidget);
+    expect(find.text('Yedi Bilge $appVersion'), findsOneWidget);
     expect(find.text(t('profile.licenses')), findsOneWidget);
 
     await tester.tap(btn);
@@ -91,6 +91,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byType(LicensePage), findsOneWidget);
+    expect(find.text('Yedi Bilge'), findsAtLeastNWidgets(1));
     expect(find.text(appVersion), findsOneWidget);
     expect(find.text(t('profile.legalese')), findsOneWidget);
   });
@@ -118,7 +119,7 @@ void main() {
     await tester.scrollUntilVisible(btn, 250, scrollable: find.byType(Scrollable).first);
     await tester.pump(const Duration(milliseconds: 200));
     expect(tester.takeException(), isNull);
-    expect(find.text('Bilge $appVersion'), findsOneWidget);
+    expect(find.text('Yedi Bilge $appVersion'), findsOneWidget);
     expect(find.text('Licenses'), findsOneWidget);
   });
 }

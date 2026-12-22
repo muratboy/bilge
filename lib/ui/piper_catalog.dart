@@ -64,16 +64,16 @@ class PiperCatalog {
 
   /// Dil başına önizleme cümleleri.
   static const Map<String, String> previewSentences = {
-    'tr': 'Merhaba! Ben Bilge. Birlikte öğrenelim.',
-    'en': "Hello! I am Bilge. Let's learn together.",
-    'de': 'Hallo! Ich bin Bilge. Lass uns zusammen lernen.',
-    'fr': 'Bonjour ! Je suis Bilge. Apprenons ensemble.',
-    'es': '¡Hola! Soy Bilge. Aprendamos juntos.',
-    'it': 'Ciao! Sono Bilge. Impariamo insieme.',
-    'pt': 'Olá! Eu sou a Bilge. Vamos aprender juntos.',
+    'tr': "Merhaba! Yedi Bilge'ye hoş geldin. Birlikte öğrenelim.",
+    'en': "Hello! Welcome to Yedi Bilge. Let's learn together.",
+    'de': 'Hallo! Willkommen bei Yedi Bilge. Lass uns zusammen lernen.',
+    'fr': 'Bonjour ! Bienvenue sur Yedi Bilge. Apprenons ensemble.',
+    'es': '¡Hola! Te damos la bienvenida a Yedi Bilge. Aprendamos juntos.',
+    'it': 'Ciao! Benvenuto su Yedi Bilge. Impariamo insieme.',
+    'pt': 'Olá! Bem-vindo ao Yedi Bilge. Vamos aprender juntos.',
     'ru': 'Привет! Давай учиться вместе.',
     'ar': 'مرحبا! لنتعلم معا.',
-    'nl': 'Hallo! Ik ben Bilge. Laten we samen leren.',
+    'nl': 'Hallo! Welkom bij Yedi Bilge. Laten we samen leren.',
     'zh': '你好！我们一起学习吧。',
   };
 

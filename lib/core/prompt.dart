@@ -342,7 +342,7 @@ String buildPrompt(PromptOptions o) {
   final lines = _en
       ? [
           '# Task',
-          'You are an experienced instructional designer and gamification expert. Turn the topic below into a level-by-level course for "Bilge", a gamified learning app in which every short lesson is a series of small interactive steps. The app reads your output directly, so follow the format rules to the letter.',
+          'You are an experienced instructional designer and gamification expert. Turn the topic below into a level-by-level course for "Yedi Bilge", a gamified learning app in which every short lesson is a series of small interactive steps. The app reads your output directly, so follow the format rules to the letter.',
           '',
           '# Course request',
           '- Topic: ${o.topic.isEmpty ? '[WRITE THE TOPIC HERE]' : o.topic}',
@@ -355,7 +355,7 @@ String buildPrompt(PromptOptions o) {
         ]
       : [
           '# Görev',
-          'Sen deneyimli bir öğretim tasarımcısı ve oyunlaştırma uzmanısın. Aşağıdaki konuyu, kısa dersleri küçük etkileşimli adımlardan oluşan oyunlaştırılmış öğrenme uygulaması "Bilge" için seviye seviye ilerleyen bir kursa dönüştüreceksin. Uygulama çıktını doğrudan okur; bu yüzden biçim kurallarına harfiyen uy.',
+          'Sen deneyimli bir öğretim tasarımcısı ve oyunlaştırma uzmanısın. Aşağıdaki konuyu, kısa dersleri küçük etkileşimli adımlardan oluşan oyunlaştırılmış öğrenme uygulaması "Yedi Bilge" için seviye seviye ilerleyen bir kursa dönüştüreceksin. Uygulama çıktını doğrudan okur; bu yüzden biçim kurallarına harfiyen uy.',
           '',
           '# Kurs isteği',
           '- Konu: ${o.topic.isEmpty ? '[KONUYU BURAYA YAZ]' : o.topic}',
@@ -387,7 +387,7 @@ String buildContinuePrompt(Course course, PromptOptions o) {
   final lines = _en
       ? [
           '# Task',
-          'You are an experienced instructional designer and gamification expert. You will write new units for an existing course in "Bilge", a gamified learning app in which every short lesson is a series of small interactive steps. The app reads your output directly, so follow the format rules to the letter.',
+          'You are an experienced instructional designer and gamification expert. You will write new units for an existing course in "Yedi Bilge", a gamified learning app in which every short lesson is a series of small interactive steps. The app reads your output directly, so follow the format rules to the letter.',
           '',
           '# Existing course',
           '- `id`: ${course.id}',
@@ -407,7 +407,7 @@ String buildContinuePrompt(Course course, PromptOptions o) {
         ]
       : [
           '# Görev',
-          'Sen deneyimli bir öğretim tasarımcısı ve oyunlaştırma uzmanısın. Kısa dersleri küçük etkileşimli adımlardan oluşan oyunlaştırılmış öğrenme uygulaması "Bilge"deki mevcut bir kursa yeni ünite yazacaksın. Uygulama çıktını doğrudan okur; bu yüzden biçim kurallarına harfiyen uy.',
+          'Sen deneyimli bir öğretim tasarımcısı ve oyunlaştırma uzmanısın. Kısa dersleri küçük etkileşimli adımlardan oluşan oyunlaştırılmış öğrenme uygulaması "Yedi Bilge"deki mevcut bir kursa yeni ünite yazacaksın. Uygulama çıktını doğrudan okur; bu yüzden biçim kurallarına harfiyen uy.',
           '',
           '# Mevcut kurs',
           '- `id`: ${course.id}',
@@ -454,7 +454,7 @@ String buildFixPrompt(Course course, List<({String at, String lesson, String con
   final lines = _en
       ? [
           '# Task',
-          'In a course of "Bilge", a gamified learning app, I marked the steps below as wrong (a wrong answer key, a factual error, an ambiguous question, more than one correct option, and so on). Check each one and fix it. The app reads your output directly, so follow the format exactly.',
+          'In a course of "Yedi Bilge", a gamified learning app, I marked the steps below as wrong (a wrong answer key, a factual error, an ambiguous question, more than one correct option, and so on). Check each one and fix it. The app reads your output directly, so follow the format exactly.',
           '',
           '# Course',
           '- `title`: ${_plain(course.title)}',
@@ -481,7 +481,7 @@ String buildFixPrompt(Course course, List<({String at, String lesson, String con
         ]
       : [
           '# Görev',
-          'Oyunlaştırılmış öğrenme uygulaması "Bilge"deki bir kursta aşağıdaki adımları hatalı buldum (yanlış cevap anahtarı, bilgi hatası, belirsiz soru, birden çok doğru şık gibi). Her birini denetle ve düzelt. Uygulama çıktını doğrudan okur; bu yüzden biçime harfiyen uy.',
+          'Oyunlaştırılmış öğrenme uygulaması "Yedi Bilge"deki bir kursta aşağıdaki adımları hatalı buldum (yanlış cevap anahtarı, bilgi hatası, belirsiz soru, birden çok doğru şık gibi). Her birini denetle ve düzelt. Uygulama çıktını doğrudan okur; bu yüzden biçime harfiyen uy.',
           '',
           '# Kurs',
           '- `title`: ${_plain(course.title)}',

@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
-        android:label="Bilge"
+        android:label="Yedi Bilge"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false">
@@ -30,8 +30,8 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Paylaşılan kurs dosyaları (.bilge.json): dosyaya dokununca ya da "Bilge ile paylaş" denince -->
-            <intent-filter android:label="Bilge">
+            <!-- Paylaşılan kurs dosyaları (.bilge.json): dosyaya dokununca ya da "Yedi Bilge ile paylaş" denince -->
+            <intent-filter android:label="Yedi Bilge">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
@@ -40,9 +40,9 @@
                 <data android:mimeType="application/json"/>
                 <data android:mimeType="text/json"/>
             </intent-filter>
-            <!-- Düz metin de alınır: yapay zekâ uygulamaları cevabı metin olarak paylaşır ("Paylaş › Bilge").
+            <!-- Düz metin de alınır: yapay zekâ uygulamaları cevabı metin olarak paylaşır ("Paylaş › Yedi Bilge").
                  Gelen metin de dosya gibi güvenilmez sayılır; kurs çıkmazsa kullanıcıya söylenir. -->
-            <intent-filter android:label="Bilge">
+            <intent-filter android:label="Yedi Bilge">
                 <action android:name="android.intent.action.SEND"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="application/json"/>

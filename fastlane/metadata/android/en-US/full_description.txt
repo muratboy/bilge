@@ -1,4 +1,4 @@
-An Android app that lets you learn any topic level by level, through play. You choose the topic, an AI generates the content based on a template, and Bilge turns it into a game.
+An Android app that lets you learn any topic level by level, through play. You choose the topic, an AI generates the content based on a template, and Yedi Bilge turns it into a game.
 
 Features:
 - Courses on any topic, tailored to your level.
@@ -13,6 +13,6 @@ Features:
 How to create a course:
 1. Enter your topic and level.
 2. Copy the template and paste it into any AI chat (such as ChatGPT, Claude, or Gemini), or generate directly using your API key.
-3. Paste the output into Bilge.
+3. Paste the output into Yedi Bilge.
 
-Bilge features a team of seven mascots to accompany you on your learning journey. Your progress is stored only on your device.
+Yedi Bilge features a team of seven mascots to accompany you on your learning journey. Your progress is stored only on your device.

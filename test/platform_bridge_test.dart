@@ -486,7 +486,7 @@ void main() {
       Speech.linuxExecutor = exec;
 
       expect(Speech.hasPiperEngine, isTrue);
-      expect(await Speech.speak('Merhaba Bilge', lang: 'tr'), isTrue);
+      expect(await Speech.speak('Merhaba Yedi Bilge', lang: 'tr'), isTrue);
 
       expect(exec.startCalls.length, 2);
       expect(exec.startCalls[0].executable, '/app/piper/piper');
