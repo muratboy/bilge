@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Uygulama simgesi: Tarçın (tilki). Ön katman uygulamanın kendi tilki çiziminden üretilir:
-     BILGE_ICON=1 flutter test test/icon_test.dart -->
+<!-- Uygulama simgesi: yedi maskotun açık kitaptan alttan aydınlanan siluet sahnesi.
+     Ön katman test/icon_art.dart üzerinden üretilir: BILGE_ICON=1 flutter test test/icon_test.dart -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background" />
     <foreground android:drawable="@mipmap/ic_launcher_foreground" />
