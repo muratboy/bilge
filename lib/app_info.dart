@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Uygulamanın görünen sürümü (`pubspec.yaml` içindeki `+` öncesi değerle eşleşir).
-const appVersion = '0.19.1-beta';
+const appVersion = '0.20.0-beta';
 
 bool _licensesRegistered = false;
 
